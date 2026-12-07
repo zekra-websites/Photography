@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PHOTO ALBUM</title>
+<title>PHOT ALBUM</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -290,7 +290,7 @@ footer{
 // غيّر البيانات دي ببيانات Repository بتاعك
 
 const GITHUB_USERNAME = "zekra-websites";
-const REPOSITORY = "photography";
+const REPOSITORY = "Photography";
 const BRANCH = "main";
 
 // =================================
@@ -331,7 +331,7 @@ let currentPhotos = [];
 async function getPhotos(folder){
 
     const apiURL =
-    `https://api.github.com/repos/${GITHUB_USERNAME}/${REPOSITORY}/contents/images/${folder}?ref=${BRANCH}`;
+    `https://api.github.com/repos/${zekra-websites}/${Photography}/contents/images/${folder}?ref=${BRANCH}`;
 
     const response = await fetch(apiURL);
 
