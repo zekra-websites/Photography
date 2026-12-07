@@ -331,7 +331,7 @@ let currentPhotos = [];
 async function getPhotos(folder){
 
     const apiURL =
-    `https://api.github.com/repos/${GITHUP_USERNAME}/${REPOSITORY}/contents/images/${folder}?ref=${BRANCH}`;
+    `https://api.github.com/repos/${GITHUB_USERNAME}/${REPOSITORY}/contents/images/${folder}?ref=${BRANCH}`;
 
     const response = await fetch(apiURL);
 
