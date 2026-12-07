@@ -287,8 +287,6 @@ footer{
 // 1 - إعدادات GitHub
 // =================================
 
-// غيّر البيانات دي ببيانات Repository بتاعك
-
 const GITHUB_USERNAME = "zekra-websites";
 const REPOSITORY = "Photography";
 const BRANCH = "main";
@@ -298,6 +296,7 @@ const BRANCH = "main";
 // =================================
 
 // كل عميل له باسورد وفولدر خاص بيه
+// اسم الفولدر لازم يطابق اللي على GitHub بالظبط
 
 const clients = {
 
@@ -311,7 +310,7 @@ const clients = {
         folder: "clinet2"
     },
 
- "212121": {
+    "212121": {
         name: "saif hossam",
         folder: "clinet3"
     }
@@ -451,10 +450,13 @@ function showPhotos(){
 
         const link = document.createElement("a");
 
-        link.href = photo.url;
-        link.download = photo.name;
-        link.target = "_blank";
+        link.href = "#";
         link.textContent = "تنزيل الصورة";
+
+        link.onclick = (e)=>{
+            e.preventDefault();
+            downloadPhoto(photo, link);
+        };
 
         actions.appendChild(link);
 
@@ -464,6 +466,50 @@ function showPhotos(){
         gallery.appendChild(card);
 
     });
+
+}
+
+// =================================
+// 6.5 - تنزيل صورة واحدة
+// =================================
+
+async function downloadPhoto(photo, link){
+
+    const oldText = link.textContent;
+
+    link.textContent = "جاري التنزيل...";
+
+    try{
+
+        const response = await fetch(photo.url);
+
+        if(!response.ok) throw new Error("فشل التحميل");
+
+        const blob = await response.blob();
+
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+
+        a.href = url;
+        a.download = photo.name;
+
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        setTimeout(()=>URL.revokeObjectURL(url),5000);
+
+    }catch(err){
+
+        alert("حصلت مشكلة في تنزيل الصورة. حاول مرة تانية.");
+        console.error(err);
+
+    }finally{
+
+        link.textContent = oldText;
+
+    }
 
 }
 
