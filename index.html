@@ -1,238 +1,216 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHOTO ALBUM</title>
 
-    <title>ألبوم الصور الخاص بيك</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    color:#222;
+    min-height:100vh;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f5f5;
-            color: #222;
-            min-height: 100vh;
-        }
+header{
+    background:#fff;
+    padding:25px 15px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
 
-        header {
-            background: white;
-            padding: 25px 15px;
-            text-align: center;
-            border-bottom: 1px solid #eee;
-        }
+header h1{
+    font-size:25px;
+    letter-spacing:3px;
+}
 
-        header h1 {
-            font-size: 25px;
-            letter-spacing: 2px;
-        }
+header p{
+    color:#888;
+    margin-top:8px;
+    font-size:13px;
+}
 
-        header p {
-            color: #777;
-            margin-top: 8px;
-            font-size: 14px;
-        }
+.container{
+    width:92%;
+    max-width:1100px;
+    margin:40px auto;
+}
 
-        .container {
-            width: 92%;
-            max-width: 1100px;
-            margin: 40px auto;
-        }
+#loginPage{
+    max-width:420px;
+    margin:70px auto;
+    background:white;
+    padding:35px 25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 25px #0000000c;
+}
 
-        #loginPage {
-            max-width: 420px;
-            margin: 70px auto;
-            background: white;
-            padding: 35px 25px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 5px 25px #0000000c;
-        }
+#loginPage h2{margin-bottom:12px}
 
-        #loginPage h2 {
-            margin-bottom: 12px;
-        }
+#loginPage p{
+    color:#777;
+    line-height:1.8;
+    margin-bottom:25px;
+}
 
-        #loginPage p {
-            color: #777;
-            line-height: 1.8;
-            margin-bottom: 25px;
-        }
+input{
+    width:100%;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    margin-bottom:15px;
+    text-align:center;
+    font-size:16px;
+    outline:none;
+}
 
-        input {
-            width: 100%;
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            text-align: center;
-            font-size: 16px;
-            outline: none;
-        }
+button{
+    border:0;
+    cursor:pointer;
+    font-size:15px;
+}
 
-        input:focus {
-            border-color: #222;
-        }
+.mainBtn{
+    width:100%;
+    padding:15px;
+    background:#222;
+    color:white;
+    border-radius:8px;
+}
 
-        button {
-            border: none;
-            cursor: pointer;
-            font-size: 15px;
-        }
+#error{
+    color:#d33;
+    margin-top:15px;
+    font-size:14px;
+}
 
-        .mainBtn {
-            width: 100%;
-            padding: 15px;
-            border-radius: 8px;
-            background: #222;
-            color: white;
-        }
+#galleryPage{display:none}
 
-        #error {
-            color: #d33;
-            margin-top: 15px;
-            font-size: 14px;
-        }
+.galleryHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+}
 
-        #galleryPage {
-            display: none;
-        }
+.galleryHeader h2{margin-bottom:8px}
 
-        .galleryHeader {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
-        }
+.galleryHeader p{
+    color:#777;
+    font-size:14px;
+}
 
-        .galleryHeader h2 {
-            margin-bottom: 8px;
-        }
+.downloadAll{
+    background:#222;
+    color:white;
+    padding:14px 20px;
+    border-radius:8px;
+}
 
-        .galleryHeader p {
-            color: #777;
-        }
+.downloadAll:disabled{
+    opacity:.5;
+}
 
-        .downloadAll {
-            background: #222;
-            color: white;
-            padding: 14px 20px;
-            border-radius: 8px;
-        }
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
 
-        .downloadAll:disabled {
-            opacity: 0.5;
-            cursor: wait;
-        }
+.photoCard{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+}
 
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-        }
+.photoCard img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    display:block;
+    cursor:pointer;
+    background:#eee;
+}
 
-        .photoCard {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-        }
+.photoActions{padding:12px}
 
-        .photoCard img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            display: block;
-            cursor: pointer;
-            background: #eee;
-        }
+.photoActions a{
+    display:block;
+    background:#222;
+    color:white;
+    text-align:center;
+    text-decoration:none;
+    padding:12px;
+    border-radius:7px;
+    font-size:14px;
+}
 
-        .photoActions {
-            padding: 12px;
-        }
+#status{
+    text-align:center;
+    color:#777;
+    padding:25px;
+    line-height:1.8;
+}
 
-        .photoActions a {
-            display: block;
-            background: #222;
-            color: white;
-            text-align: center;
-            text-decoration: none;
-            padding: 12px;
-            border-radius: 7px;
-        }
+#lightbox{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000e;
+    z-index:1000;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
 
-        #lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: #000e;
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+#lightbox img{
+    max-width:95%;
+    max-height:85vh;
+    object-fit:contain;
+}
 
-        #lightbox img {
-            max-width: 95%;
-            max-height: 85vh;
-            object-fit: contain;
-        }
+#closeLightbox{
+    position:absolute;
+    top:20px;
+    left:25px;
+    background:white;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    font-size:25px;
+}
 
-        #closeLightbox {
-            position: absolute;
-            top: 20px;
-            left: 25px;
-            background: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            font-size: 25px;
-        }
+footer{
+    text-align:center;
+    color:#999;
+    padding:30px 15px;
+    font-size:13px;
+}
 
-        footer {
-            text-align: center;
-            color: #999;
-            padding: 30px 15px;
-            font-size: 13px;
-        }
+@media(max-width:700px){
+    .gallery{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+    .photoCard img{height:180px}
+    .galleryHeader{
+        align-items:stretch;
+        flex-direction:column;
+    }
+    .downloadAll{width:100%}
+}
 
-        @media (max-width: 700px) {
-            .gallery {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
-            }
-
-            .photoCard img {
-                height: 180px;
-            }
-
-            .galleryHeader {
-                align-items: stretch;
-                flex-direction: column;
-            }
-
-            .downloadAll {
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 400px) {
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-
-            .photoCard img {
-                height: 250px;
-            }
-        }
-    </style>
+@media(max-width:400px){
+    .gallery{grid-template-columns:1fr}
+    .photoCard img{height:250px}
+}
+</style>
 </head>
 
 <body>
@@ -244,56 +222,51 @@
 
 <main class="container">
 
-    <section id="loginPage">
+<section id="loginPage">
+    <h2>ألبومك الخاص</h2>
 
-        <h2>ألبومك الخاص</h2>
+    <p>
+        اكتب كود الدخول اللي وصلك من المصور
+        علشان تشوف صورك وتنزلها.
+    </p>
 
-        <p>
-            اكتب كود الدخول اللي وصلك من المصور
-            علشان تشوف صورك وتنزلها.
-        </p>
+    <form id="loginForm">
+        <input
+            type="password"
+            id="password"
+            placeholder="كود الدخول"
+            required
+        >
 
-        <form id="loginForm">
+        <button class="mainBtn" type="submit">
+            دخول الألبوم
+        </button>
+    </form>
 
-            <input
-                type="password"
-                id="password"
-                placeholder="كود الدخول"
-                required
-            >
+    <div id="error"></div>
+</section>
 
-            <button class="mainBtn" type="submit">
-                دخول الألبوم
-            </button>
+<section id="galleryPage">
 
-        </form>
-
-        <div id="error"></div>
-
-    </section>
-
-    <section id="galleryPage">
-
-        <div class="galleryHeader">
-
-            <div>
-                <h2 id="clientName"></h2>
-                <p id="photoCount"></p>
-            </div>
-
-            <button
-                class="downloadAll"
-                id="downloadAll"
-                onclick="downloadAllPhotos()"
-            >
-                تنزيل كل الصور ZIP
-            </button>
-
+    <div class="galleryHeader">
+        <div>
+            <h2 id="clientName"></h2>
+            <p id="photoCount"></p>
         </div>
 
-        <div class="gallery" id="gallery"></div>
+        <button
+            class="downloadAll"
+            id="downloadAll"
+            onclick="downloadAllPhotos()"
+        >
+            تنزيل كل الصور ZIP
+        </button>
+    </div>
 
-    </section>
+    <div id="status"></div>
+    <div class="gallery" id="gallery"></div>
+
+</section>
 
 </main>
 
@@ -301,239 +274,298 @@
     جميع الحقوق محفوظة © 2026
 </footer>
 
-<div id="lightbox">
-
-    <button id="closeLightbox" onclick="closeLightbox()">
-        ×
-    </button>
-
+<div id="lightbox" onclick="closeLightbox()">
+    <button id="closeLightbox">×</button>
     <img id="lightboxImage" src="" alt="صورة مكبرة">
-
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
 <script>
 
-    let clients = {};
-    let currentClient = null;
+// =================================
+// 1 - إعدادات GitHub
+// =================================
 
-    // تحميل بيانات العملاء
-    async function loadClients() {
+// غيّر البيانات دي ببيانات Repository بتاعك
 
-        try {
+const GITHUB_USERNAME = "zekra-websites";
+const REPOSITORY = "photography";
+const BRANCH = "main";
 
-            const response = await fetch("clients.json");
+// =================================
+// 2 - بيانات العملاء
+// =================================
 
-            if (!response.ok) {
-                throw new Error("تعذر تحميل بيانات العملاء");
+// كل عميل له باسورد وفولدر خاص بيه
+
+const clients = {
+
+    "123456": {
+        name: "allam hossam",
+        folder: "client1"
+    },
+
+    "654321": {
+        name: "mohamed hossam",
+        folder: "client2"
+    }
+
+ "212121": {
+        name: "saif hossam",
+        folder: "client3"
+    }
+};
+
+// =================================
+// 3 - متغيرات الموقع
+// =================================
+
+let currentClient = null;
+let currentPhotos = [];
+
+// =================================
+// 4 - قراءة الصور تلقائيا من GitHub
+// =================================
+
+async function getPhotos(folder){
+
+    const apiURL =
+    `https://api.github.com/repos/${GITHUB_USERNAME}/${REPOSITORY}/contents/images/${folder}?ref=${BRANCH}`;
+
+    const response = await fetch(apiURL);
+
+    if(!response.ok){
+        throw new Error("تعذر الوصول إلى فولدر الصور");
+    }
+
+    const files = await response.json();
+
+    if(!Array.isArray(files)){
+        throw new Error("بيانات الصور غير صحيحة");
+    }
+
+    return files
+        .filter(file =>
+            file.type === "file" &&
+            /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
+        )
+        .map(file => ({
+            name:file.name,
+            url:file.download_url
+        }))
+        .sort((a,b)=>
+            a.name.localeCompare(b.name,undefined,{numeric:true})
+        );
+}
+
+// =================================
+// 5 - تسجيل الدخول
+// =================================
+
+document.getElementById("loginForm")
+.addEventListener("submit",async function(e){
+
+    e.preventDefault();
+
+    const password =
+    document.getElementById("password").value.trim();
+
+    const error = document.getElementById("error");
+
+    error.textContent = "";
+
+    const client = clients[password];
+
+    if(!client){
+        error.textContent = "كود الدخول غير صحيح.";
+        return;
+    }
+
+    currentClient = client;
+
+    document.getElementById("loginPage").style.display = "none";
+
+    document.getElementById("galleryPage").style.display = "block";
+
+    document.getElementById("clientName").textContent =
+        "ألبوم " + client.name;
+
+    document.getElementById("status").textContent =
+        "جاري تحميل الصور...";
+
+    document.getElementById("gallery").innerHTML = "";
+
+    try{
+
+        currentPhotos = await getPhotos(client.folder);
+
+        document.getElementById("photoCount").textContent =
+            currentPhotos.length + " صورة";
+
+        showPhotos();
+
+    }catch(err){
+
+        document.getElementById("status").textContent =
+            "حصلت مشكلة في تحميل الصور. راجع اسم الفولدر وإعدادات GitHub.";
+
+        console.error(err);
+
+    }
+
+});
+
+// =================================
+// 6 - عرض الصور
+// =================================
+
+function showPhotos(){
+
+    const gallery = document.getElementById("gallery");
+
+    gallery.innerHTML = "";
+
+    document.getElementById("status").textContent =
+        currentPhotos.length ?
+        "" :
+        "مفيش صور في الألبوم لسه.";
+
+    currentPhotos.forEach(photo=>{
+
+        const card = document.createElement("div");
+
+        card.className = "photoCard";
+
+        const img = document.createElement("img");
+
+        img.src = photo.url;
+        img.alt = "صورة من الألبوم";
+        img.loading = "lazy";
+
+        img.onclick = ()=>openLightbox(photo.url);
+
+        const actions = document.createElement("div");
+
+        actions.className = "photoActions";
+
+        const link = document.createElement("a");
+
+        link.href = photo.url;
+        link.download = photo.name;
+        link.target = "_blank";
+        link.textContent = "تنزيل الصورة";
+
+        actions.appendChild(link);
+
+        card.appendChild(img);
+        card.appendChild(actions);
+
+        gallery.appendChild(card);
+
+    });
+
+}
+
+// =================================
+// 7 - تنزيل كل الصور ZIP
+// =================================
+
+async function downloadAllPhotos(){
+
+    if(!currentPhotos.length) return;
+
+    if(typeof JSZip === "undefined"){
+        alert("اتأكد إن الإنترنت شغال.");
+        return;
+    }
+
+    const button = document.getElementById("downloadAll");
+
+    button.disabled = true;
+
+    const zip = new JSZip();
+
+    const folder = zip.folder(currentClient.name);
+
+    try{
+
+        for(let i=0;i<currentPhotos.length;i++){
+
+            const photo = currentPhotos[i];
+
+            button.textContent =
+                `جاري التحميل ${i+1}/${currentPhotos.length}`;
+
+            const response = await fetch(photo.url);
+
+            if(!response.ok){
+                throw new Error("تعذر تحميل " + photo.name);
             }
 
-            clients = await response.json();
+            const blob = await response.blob();
 
-        } catch (error) {
-
-            document.getElementById("error").textContent =
-                "تعذر تحميل بيانات الموقع. حاول مرة أخرى.";
-
-            console.error(error);
+            folder.file(photo.name,blob);
 
         }
 
-    }
+        button.textContent = "جاري تجهيز الملف...";
 
-    // تسجيل الدخول
-    document.getElementById("loginForm")
-        .addEventListener("submit", async function(event) {
-
-            event.preventDefault();
-
-            const password = document
-                .getElementById("password")
-                .value.trim();
-
-            const error = document.getElementById("error");
-
-            error.textContent = "";
-
-            if (Object.keys(clients).length === 0) {
-                await loadClients();
-            }
-
-            const client = clients[password];
-
-            if (!client) {
-                error.textContent = "كود الدخول غير صحيح.";
-                return;
-            }
-
-            currentClient = client;
-
-            document.getElementById("loginPage").style.display = "none";
-
-            document.getElementById("galleryPage").style.display = "block";
-
-            document.getElementById("clientName").textContent =
-                "ألبوم " + client.name;
-
-            document.getElementById("photoCount").textContent =
-                client.photos.length + " صورة";
-
-            showPhotos(client);
-
+        const zipBlob = await zip.generateAsync({
+            type:"blob"
         });
 
-    // عرض الصور
-    function showPhotos(client) {
+        const url = URL.createObjectURL(zipBlob);
 
-        const gallery = document.getElementById("gallery");
+        const link = document.createElement("a");
 
-        gallery.innerHTML = "";
+        link.href = url;
+        link.download = currentClient.name + ".zip";
 
-        client.photos.forEach(function(photo) {
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
 
-            const card = document.createElement("div");
+        setTimeout(()=>{
+            URL.revokeObjectURL(url);
+        },5000);
 
-            card.className = "photoCard";
+    }catch(err){
 
-            const img = document.createElement("img");
+        alert("حصلت مشكلة أثناء تجهيز الصور. حاول مرة تانية.");
 
-            img.src = photo.url;
-            img.alt = "صورة من الألبوم";
-            img.loading = "lazy";
+        console.error(err);
 
-            img.onclick = function() {
-                openLightbox(photo.url);
-            };
+    }finally{
 
-            const actions = document.createElement("div");
-
-            actions.className = "photoActions";
-
-            const download = document.createElement("a");
-
-            download.href = photo.url;
-            download.download = photo.name;
-            download.textContent = "تنزيل الصورة";
-
-            actions.appendChild(download);
-
-            card.appendChild(img);
-            card.appendChild(actions);
-
-            gallery.appendChild(card);
-
-        });
+        button.disabled = false;
+        button.textContent = "تنزيل كل الصور ZIP";
 
     }
 
-    // تنزيل كل الصور في ملف ZIP
-    async function downloadAllPhotos() {
+}
 
-        if (!currentClient) return;
+// =================================
+// 8 - تكبير الصور
+// =================================
 
-        if (typeof JSZip === "undefined") {
-            alert("اتأكد إن الإنترنت شغال وحاول تاني.");
-            return;
-        }
+function openLightbox(url){
 
-        const button = document.getElementById("downloadAll");
+    document.getElementById("lightboxImage").src = url;
 
-        button.disabled = true;
-        button.textContent = "جاري تجهيز الصور...";
+    document.getElementById("lightbox").style.display = "flex";
 
-        try {
+}
 
-            const zip = new JSZip();
+function closeLightbox(){
 
-            const folder = zip.folder(currentClient.name);
+    document.getElementById("lightbox").style.display = "none";
 
-            for (let i = 0; i < currentClient.photos.length; i++) {
+    document.getElementById("lightboxImage").src = "";
 
-                const photo = currentClient.photos[i];
-
-                const response = await fetch(photo.url);
-
-                if (!response.ok) {
-                    throw new Error("تعذر تحميل الصورة");
-                }
-
-                const blob = await response.blob();
-
-                folder.file(photo.name, blob);
-
-                button.textContent =
-                    "جاري تجهيز الصور " +
-                    (i + 1) + " / " +
-                    currentClient.photos.length;
-
-            }
-
-            const zipBlob = await zip.generateAsync({
-                type: "blob"
-            });
-
-            const url = URL.createObjectURL(zipBlob);
-
-            const link = document.createElement("a");
-
-            link.href = url;
-            link.download = currentClient.name + "-photos.zip";
-
-            document.body.appendChild(link);
-
-            link.click();
-
-            link.remove();
-
-            setTimeout(function() {
-                URL.revokeObjectURL(url);
-            }, 1000);
-
-        } catch (error) {
-
-            alert("حصلت مشكلة أثناء تنزيل الصور.");
-
-            console.error(error);
-
-        } finally {
-
-            button.disabled = false;
-            button.textContent = "تنزيل كل الصور ZIP";
-
-        }
-
-    }
-
-    // تكبير الصور
-    function openLightbox(url) {
-
-        document.getElementById("lightboxImage").src = url;
-
-        document.getElementById("lightbox").style.display = "flex";
-
-    }
-
-    function closeLightbox() {
-
-        document.getElementById("lightbox").style.display = "none";
-
-        document.getElementById("lightboxImage").src = "";
-
-    }
-
-    document.getElementById("lightbox")
-        .addEventListener("click", function(event) {
-
-            if (event.target.id === "lightbox") {
-                closeLightbox();
-            }
-
-        });
-
-    loadClients();
+}
 
 </script>
 
 </body>
-  </html>
+</html>
